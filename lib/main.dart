@@ -15,7 +15,8 @@ class MyApp extends StatelessWidget {
       title: 'Calculadora Raciones/Insulina',
       theme: ThemeData(
         textTheme: Theme.of(context).textTheme.apply(
-          fontSizeFactor: 1.2, // Aumenta un 20% todas las fuentes
+          fontSizeFactor: 1.15, // Aumenta un 20% todas las fuentes
+          bodyColor: Colors.black,
         ),
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),

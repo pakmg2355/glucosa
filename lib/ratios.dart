@@ -25,62 +25,92 @@ class _RatiosState extends State<Ratios> {
     setState(() {
       leerDato('ratioDesayuno').then((d) {
         setState(() {
-          ratioDesayunoController.text = d!;
+          ratioDesayunoController.text = (d!).toString().replaceAll(',', '.');
         });
       });
       leerDato('ratioAlmuerzo').then((d) {
         setState(() {
-          ratioAlmuerzoController.text = d!;
+          ratioAlmuerzoController.text = (d!).toString().replaceAll(',', '.');
         });
       });
       leerDato('ratioComida').then((d) {
         setState(() {
-          ratioComidaController.text = d!;
+          ratioComidaController.text = (d!).toString().replaceAll(',', '.');
         });
       });
       leerDato('ratioMerienda').then((d) {
         setState(() {
-          ratioMeriendaController.text = d!;
+          ratioMeriendaController.text = (d!).toString().replaceAll(',', '.');
         });
       });
       leerDato('ratioCena').then((d) {
         setState(() {
-          ratioCenaController.text = d!;
+          ratioCenaController.text = (d!).toString().replaceAll(',', '.');
         });
       });
       leerDato('factorSensibilidad').then((d) {
         setState(() {
-          factorSensibilidadController.text = d!;
+          factorSensibilidadController.text = (d!).toString().replaceAll(
+            ',',
+            '.',
+          );
         });
       });
       leerDato('glucosaObjetivo').then((d) {
         setState(() {
-          glucosaObjetivoController.text = d!;
+          glucosaObjetivoController.text = (d!).toString().replaceAll(',', '.');
         });
       });
       leerDato('hidratosRacion').then((d) {
         setState(() {
-          hidratosRacionController.text = d!;
+          hidratosRacionController.text = (d!).toString().replaceAll(',', '.');
         });
       });
       leerDato('glucosaDeporte').then((d) {
         setState(() {
-          glucosaDeporteController.text = d!;
+          glucosaDeporteController.text = (d!).toString().replaceAll(',', '.');
         });
       });
     });
   }
 
   void guardarDatos() {
-    guardarDato('ratioDesayuno', ratioDesayunoController.text);
-    guardarDato('ratioAlmuerzo', ratioAlmuerzoController.text);
-    guardarDato('ratioComida', ratioComidaController.text);
-    guardarDato('ratioMerienda', ratioMeriendaController.text);
-    guardarDato('ratioCena', ratioCenaController.text);
-    guardarDato('factorSensibilidad', factorSensibilidadController.text);
-    guardarDato('glucosaObjetivo', glucosaObjetivoController.text);
-    guardarDato('hidratosRacion', hidratosRacionController.text);
-    guardarDato('glucosaDeporte', glucosaDeporteController.text);
+    guardarDato(
+      'ratioDesayuno',
+      ratioDesayunoController.text.toString().replaceAll(',', '.'),
+    );
+    guardarDato(
+      'ratioAlmuerzo',
+      ratioAlmuerzoController.text.toString().replaceAll(',', '.'),
+    );
+    guardarDato(
+      'ratioComida',
+      ratioComidaController.text.toString().replaceAll(',', '.'),
+    );
+    guardarDato(
+      'ratioMerienda',
+      ratioMeriendaController.text.toString().replaceAll(',', '.'),
+    );
+    guardarDato(
+      'ratioCena',
+      ratioCenaController.text.toString().replaceAll(',', '.'),
+    );
+    guardarDato(
+      'factorSensibilidad',
+      factorSensibilidadController.text.toString().replaceAll(',', '.'),
+    );
+    guardarDato(
+      'glucosaObjetivo',
+      glucosaObjetivoController.text.toString().replaceAll(',', '.'),
+    );
+    guardarDato(
+      'hidratosRacion',
+      hidratosRacionController.text.toString().replaceAll(',', '.'),
+    );
+    guardarDato(
+      'glucosaDeporte',
+      glucosaDeporteController.text.toString().replaceAll(',', '.'),
+    );
   }
 
   @override
@@ -92,130 +122,133 @@ class _RatiosState extends State<Ratios> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Colors.pink, Colors.white],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: Text(widget.title),
       ),
-      child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-          title: Text(widget.title),
-        ),
-        body: Padding(
-          padding: const EdgeInsets.all(12),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text('Ratios', style: Theme.of(context).textTheme.titleMedium),
-                Padding(padding: EdgeInsets.all(10)),
-                Row(
-                  children: [
-                    Expanded(
-                      child: input(ratioDesayunoController, 'Ratio Desayuno'),
-                    ),
-                  ],
-                ),
-                Padding(padding: EdgeInsets.all(10)),
-
-                Row(
-                  children: [
-                    Expanded(
-                      child: input(ratioAlmuerzoController, 'Ratio Almuerzo'),
-                    ),
-                  ],
-                ),
-                Padding(padding: EdgeInsets.all(10)),
-
-                Row(
-                  children: [
-                    Expanded(
-                      child: input(ratioComidaController, 'Ratio Comida'),
-                    ),
-                  ],
-                ),
-                Padding(padding: EdgeInsets.all(10)),
-
-                Row(
-                  children: [
-                    Expanded(
-                      child: input(ratioMeriendaController, 'Ratio Merienda'),
-                    ),
-                  ],
-                ),
-                Padding(padding: EdgeInsets.all(10)),
-
-                Row(
-                  children: [
-                    Expanded(child: input(ratioCenaController, 'Ratio Cena')),
-                  ],
-                ),
-                Padding(padding: EdgeInsets.all(10)),
-
-                Row(
-                  children: [
-                    Expanded(
-                      child: input(
-                        factorSensibilidadController,
-                        'Factor Sensibilidad',
+      body: Container(
+        color: const Color.fromARGB(255, 42, 42, 42),
+        padding: EdgeInsets.only(left: 10, right: 10),
+        alignment: AlignmentGeometry.topCenter,
+        child: Container(
+          color: const Color.fromARGB(255, 224, 224, 224),
+          padding: EdgeInsets.all(10),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: 800),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Ratios',
+                    style: Theme.of(context).textTheme.titleMedium,
+                  ),
+                  Padding(padding: EdgeInsets.all(10)),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: input(ratioDesayunoController, 'Ratio Desayuno'),
                       ),
-                    ),
-                  ],
-                ),
-                Padding(padding: EdgeInsets.all(10)),
-                Row(
-                  children: [
-                    Expanded(
-                      child: input(
-                        glucosaObjetivoController,
-                        'Glucosa Objetivo',
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(10)),
+
+                  Row(
+                    children: [
+                      Expanded(
+                        child: input(ratioAlmuerzoController, 'Ratio Almuerzo'),
                       ),
-                    ),
-                  ],
-                ),
-                Padding(padding: EdgeInsets.all(10)),
-                Row(
-                  children: [
-                    Expanded(
-                      child: input(
-                        glucosaDeporteController,
-                        'Glucosa Objetivo Deporte (suma)',
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(10)),
+
+                  Row(
+                    children: [
+                      Expanded(
+                        child: input(ratioComidaController, 'Ratio Comida'),
                       ),
-                    ),
-                  ],
-                ),
-                Padding(padding: EdgeInsets.all(10)),
-                Row(
-                  children: [
-                    Expanded(
-                      child: input(
-                        hidratosRacionController,
-                        'Hidratos - Ración',
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(10)),
+
+                  Row(
+                    children: [
+                      Expanded(
+                        child: input(ratioMeriendaController, 'Ratio Merienda'),
                       ),
-                    ),
-                  ],
-                ),
-              ],
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(10)),
+
+                  Row(
+                    children: [
+                      Expanded(child: input(ratioCenaController, 'Ratio Cena')),
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(10)),
+
+                  Row(
+                    children: [
+                      Expanded(
+                        child: input(
+                          factorSensibilidadController,
+                          'Factor Sensibilidad',
+                        ),
+                      ),
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(10)),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: input(
+                          glucosaObjetivoController,
+                          'Glucosa Objetivo',
+                        ),
+                      ),
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(10)),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: input(
+                          glucosaDeporteController,
+                          'Glucosa Objetivo Deporte (suma)',
+                        ),
+                      ),
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(10)),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: input(
+                          hidratosRacionController,
+                          'Hidratos - Ración',
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
+      ),
 
-        floatingActionButton: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            FloatingActionButton(
-              onPressed: () {
-                guardarDatos();
-              },
-              child: Icon(Icons.save),
-            ),
-          ],
-        ),
+      floatingActionButton: Column(
+        mainAxisAlignment: MainAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          FloatingActionButton(
+            onPressed: () {
+              guardarDatos();
+            },
+            child: Icon(Icons.save),
+          ),
+        ],
       ),
     );
   }

@@ -48,33 +48,45 @@ class _ComidaState extends State<Comida> {
         hr = double.parse(d!) * 100;
         if (hr <= 0) return;
 
-        gr100 = double.tryParse(gramos100_01.text);
-        gr = double.tryParse(gramos_01.text);
+        gr100 = double.tryParse(
+          gramos100_01.text.toString().replaceAll(',', '.'),
+        );
+        gr = double.tryParse(gramos_01.text.toString().replaceAll(',', '.'));
         raciones_01.text = ((gr100 ?? 0) * (gr ?? 0) / hr).toStringAsFixed(1);
         ra += (gr100 ?? 0) * (gr ?? 0) / hr;
 
-        gr100 = double.tryParse(gramos100_02.text);
-        gr = double.tryParse(gramos_02.text);
+        gr100 = double.tryParse(
+          gramos100_02.text.toString().replaceAll(',', '.'),
+        );
+        gr = double.tryParse(gramos_02.text.toString().replaceAll(',', '.'));
         raciones_02.text = ((gr100 ?? 0) * (gr ?? 0) / hr).toStringAsFixed(1);
         ra += (gr100 ?? 0) * (gr ?? 0) / hr;
 
-        gr100 = double.tryParse(gramos100_03.text);
-        gr = double.tryParse(gramos_03.text);
+        gr100 = double.tryParse(
+          gramos100_03.text.toString().replaceAll(',', '.'),
+        );
+        gr = double.tryParse(gramos_03.text.toString().replaceAll(',', '.'));
         ra += (gr100 ?? 0) * (gr ?? 0) / hr;
         raciones_03.text = ((gr100 ?? 0) * (gr ?? 0) / hr).toStringAsFixed(1);
 
-        gr100 = double.tryParse(gramos100_04.text);
-        gr = double.tryParse(gramos_04.text);
+        gr100 = double.tryParse(
+          gramos100_04.text.toString().replaceAll(',', '.'),
+        );
+        gr = double.tryParse(gramos_04.text.toString().replaceAll(',', '.'));
         raciones_04.text = ((gr100 ?? 0) * (gr ?? 0) / hr).toStringAsFixed(1);
         ra += (gr100 ?? 0) * (gr ?? 0) / hr;
 
-        gr100 = double.tryParse(gramos100_05.text);
-        gr = double.tryParse(gramos_05.text);
+        gr100 = double.tryParse(
+          gramos100_05.text.toString().replaceAll(',', '.'),
+        );
+        gr = double.tryParse(gramos_05.text.toString().replaceAll(',', '.'));
         ra += (gr100 ?? 0) * (gr ?? 0) / hr;
         raciones_05.text = ((gr100 ?? 0) * (gr ?? 0) / hr).toStringAsFixed(1);
 
-        gr100 = double.tryParse(gramos100_06.text);
-        gr = double.tryParse(gramos_06.text);
+        gr100 = double.tryParse(
+          gramos100_06.text.toString().replaceAll(',', '.'),
+        );
+        gr = double.tryParse(gramos_06.text.toString().replaceAll(',', '.'));
         raciones_06.text = ((gr100 ?? 0) * (gr ?? 0) / hr).toStringAsFixed(1);
         ra += (gr100 ?? 0) * (gr ?? 0) / hr;
 
@@ -85,116 +97,116 @@ class _ComidaState extends State<Comida> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: [Colors.pink, Colors.white],
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-        ),
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        title: Text(widget.title),
       ),
-      child: Scaffold(
-        appBar: AppBar(
-          backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-          title: Text(widget.title),
-        ),
-        body: Padding(
-          padding: const EdgeInsets.all(12),
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(Icons.dining_sharp),
-                    Padding(padding: EdgeInsets.all(10)),
-                    Text(
-                      'Comida',
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                  ],
-                ),
+      body: Container(
+        color: const Color.fromARGB(255, 42, 42, 42),
+        padding: EdgeInsets.only(left: 10, right: 10),
+        alignment: AlignmentGeometry.topCenter,
+        child: Container(
+          color: const Color.fromARGB(255, 224, 224, 224),
+          padding: EdgeInsets.all(10),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: 800),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.dining_sharp),
+                      Padding(padding: EdgeInsets.all(10)),
+                      Text(
+                        'Comida',
+                        style: Theme.of(context).textTheme.titleMedium,
+                      ),
+                    ],
+                  ),
 
-                Divider(),
-                Row(
-                  children: [
-                    Expanded(child: input(gramos100_01, 'Grx100')),
-                    Expanded(child: input(gramos_01, 'Gramos')),
-                    Expanded(child: input(raciones_01, 'Raciones')),
-                  ],
-                ),
-                Padding(padding: EdgeInsets.all(5)),
-                Row(
-                  children: [
-                    Expanded(child: input(gramos100_02, 'Grx100')),
-                    Expanded(child: input(gramos_02, 'Gramos')),
-                    Expanded(child: input(raciones_02, 'Raciones')),
-                  ],
-                ),
-                Padding(padding: EdgeInsets.all(5)),
-                Row(
-                  children: [
-                    Expanded(child: input(gramos100_03, 'Grx100')),
-                    Expanded(child: input(gramos_03, 'Gramos')),
-                    Expanded(child: input(raciones_03, 'Raciones')),
-                  ],
-                ),
-                Padding(padding: EdgeInsets.all(5)),
-                Row(
-                  children: [
-                    Expanded(child: input(gramos100_04, 'Grx100')),
-                    Expanded(child: input(gramos_04, 'Gramos')),
-                    Expanded(child: input(raciones_04, 'Raciones')),
-                  ],
-                ),
-                Padding(padding: EdgeInsets.all(5)),
-                Row(
-                  children: [
-                    Expanded(child: input(gramos100_05, 'Grx100')),
-                    Expanded(child: input(gramos_05, 'Gramos')),
-                    Expanded(child: input(raciones_05, 'Raciones')),
-                  ],
-                ),
-                Padding(padding: EdgeInsets.all(5)),
-                Row(
-                  children: [
-                    Expanded(child: input(gramos100_06, 'Grx100')),
-                    Expanded(child: input(gramos_06, 'Gramos')),
-                    Expanded(child: input(raciones_06, 'Raciones')),
-                  ],
-                ),
-                Divider(),
-                Row(
-                  children: [
-                    Expanded(child: input(racionesTotales, 'Raciones Totales')),
-                  ],
-                ),
-              ],
+                  Divider(),
+                  Row(
+                    children: [
+                      Expanded(child: input(gramos100_01, 'GrHCx100Gr')),
+                      Expanded(child: input(gramos_01, 'GrPesado')),
+                      Expanded(child: input(raciones_01, 'RHC')),
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(5)),
+                  Row(
+                    children: [
+                      Expanded(child: input(gramos100_02, 'GrHCx100Gr')),
+                      Expanded(child: input(gramos_02, 'GrPesado')),
+                      Expanded(child: input(raciones_02, 'RHC')),
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(5)),
+                  Row(
+                    children: [
+                      Expanded(child: input(gramos100_03, 'GrHCx100Gr')),
+                      Expanded(child: input(gramos_03, 'GrPesado')),
+                      Expanded(child: input(raciones_03, 'RHC')),
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(5)),
+                  Row(
+                    children: [
+                      Expanded(child: input(gramos100_04, 'GrHCx100Gr')),
+                      Expanded(child: input(gramos_04, 'GrPesado')),
+                      Expanded(child: input(raciones_04, 'RHC')),
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(5)),
+                  Row(
+                    children: [
+                      Expanded(child: input(gramos100_05, 'GrHCx100Gr')),
+                      Expanded(child: input(gramos_05, 'GrPesado')),
+                      Expanded(child: input(raciones_05, 'RHC')),
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(5)),
+                  Row(
+                    children: [
+                      Expanded(child: input(gramos100_06, 'GrHCx100Gr')),
+                      Expanded(child: input(gramos_06, 'GrPesado')),
+                      Expanded(child: input(raciones_06, 'RHC')),
+                    ],
+                  ),
+                  Divider(),
+                  Row(
+                    children: [
+                      Expanded(child: input(racionesTotales, 'Raciones HC')),
+                    ],
+                  ),
+                ],
+              ),
             ),
           ),
         ),
+      ),
 
-        floatingActionButton: Row(
-          mainAxisAlignment: MainAxisAlignment.end,
-          crossAxisAlignment: CrossAxisAlignment.end,
-          children: [
-            FloatingActionButton(
-              heroTag: 1,
-              onPressed: () {
-                calcular();
-              },
-              child: Icon(Icons.calculate),
-            ),
-            Padding(padding: EdgeInsets.all(10)),
-            FloatingActionButton(
-              heroTag: 1,
-              onPressed: () {
-                Navigator.pop(context, racionesTotales.text);
-              },
-              child: Icon(Icons.send),
-            ),
-          ],
-        ),
+      floatingActionButton: Row(
+        mainAxisAlignment: MainAxisAlignment.end,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: [
+          FloatingActionButton(
+            heroTag: 1,
+            onPressed: () {
+              calcular();
+            },
+            child: Icon(Icons.calculate),
+          ),
+          Padding(padding: EdgeInsets.all(10)),
+          FloatingActionButton(
+            heroTag: 1,
+            onPressed: () {
+              Navigator.pop(context, racionesTotales.text);
+            },
+            child: Icon(Icons.send),
+          ),
+        ],
       ),
     );
   }

@@ -8,7 +8,15 @@ Future<void> guardarDato(String clave, String valor) async {
 
 Future<String?> leerDato(String clave) async {
   final prefs = await SharedPreferences.getInstance();
-  return prefs.getString(clave) ?? '1';
+  String defaultValue = '1';
+  if (clave == 'factorSensibilidad') defaultValue = '50';
+  if (clave == 'hidratosRacion') defaultValue = '10';
+  if (clave == 'glucosaObjetivo') defaultValue = '100';
+  if (clave == 'glucosaDeporte') defaultValue = '50';
+  return (prefs.getString(clave) ?? defaultValue).toString().replaceAll(
+    ',',
+    '.',
+  );
 }
 
 Widget input(
@@ -18,9 +26,13 @@ Widget input(
 }) {
   return TextFormField(
     controller: controller,
-    keyboardType: TextInputType.number,
+    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+
     textAlign: TextAlign.center,
     onEditingComplete: onChanged,
+    onChanged: (val) {
+      if (onChanged != null) onChanged();
+    },
     decoration: InputDecoration(
       labelText: label,
       filled: true,
@@ -64,7 +76,12 @@ class RatioCard extends StatelessWidget {
 }
 
 double getValue(TextEditingController c) {
-  return double.tryParse(c.text) ?? 0;
+  return double.tryParse(c.text.replaceAll(',', '.')) ?? 0;
+}
+
+double safeValue(TextEditingController c) {
+  final v = double.tryParse(c.text.replaceAll(',', '.'));
+  return (v == null || v.isNaN || v.isInfinite) ? 0 : v;
 }
 
 int getRatioByTime([DateTime? now]) {
@@ -82,4 +99,14 @@ int getRatioByTime([DateTime? now]) {
 
 double roundHalf(double value) {
   return (value * 2).floor() / 2;
+}
+
+double calcularCorreccion(double glucosa, double objetivo, double factor) {
+  if (factor <= 0) return 0;
+  return (glucosa - objetivo) / factor;
+}
+
+double calcularRaciones(double raciones, double ratio) {
+  if (ratio <= 0) return 0;
+  return raciones * ratio;
 }
