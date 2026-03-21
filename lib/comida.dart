@@ -100,7 +100,13 @@ class _ComidaState extends State<Comida> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
+        title: Row(
+          children: [
+            Icon(Icons.dining_sharp, size: 40),
+            SizedBox(width: 10),
+            Text(widget.title),
+          ],
+        ),
       ),
       body: Container(
         color: const Color.fromARGB(255, 42, 42, 42),
@@ -200,7 +206,7 @@ class _ComidaState extends State<Comida> {
           ),
           Padding(padding: EdgeInsets.all(10)),
           FloatingActionButton(
-            heroTag: 1,
+            heroTag: 2,
             onPressed: () {
               Navigator.pop(context, racionesTotales.text);
             },

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:glucosayraciones/alimentos.dart';
 import 'package:glucosayraciones/comida.dart';
 import 'package:glucosayraciones/ratios.dart';
 import 'package:glucosayraciones/shared.dart';
@@ -708,10 +709,24 @@ class _MyHomePageState extends State<MyHomePage> {
               Navigator.push(
                 context,
                 MaterialPageRoute<String>(
+                  builder: (context) => const BuscadorAlimentos(),
+                ),
+              );
+            },
+            child: Icon(Icons.apple),
+          ),
+          const Padding(padding: EdgeInsets.all(10)),
+          FloatingActionButton(
+            heroTag: 2,
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute<String>(
                   builder: (context) => const Comida(title: 'Registro comida'),
                 ),
               ).then((res) {
-                if (res!.isNotEmpty) {
+                if (res == null) return;
+                if (res.isNotEmpty) {
                   setState(() {
                     hidratosController.text = '0';
                     gramosCada100.text = '0';
@@ -727,7 +742,7 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
           const Padding(padding: EdgeInsets.all(10)),
           FloatingActionButton(
-            heroTag: 2,
+            heroTag: 3,
             onPressed: () {
               borrarCampos();
               setState(() {
@@ -738,7 +753,7 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
           const Padding(padding: EdgeInsets.all(10)),
           FloatingActionButton(
-            heroTag: 3,
+            heroTag: 4,
             onPressed: () {
               Navigator.push(
                 context,
@@ -754,7 +769,7 @@ class _MyHomePageState extends State<MyHomePage> {
           ),
           const Padding(padding: EdgeInsets.all(10)),
           FloatingActionButton(
-            heroTag: 4,
+            heroTag: 5,
             onPressed: () {
               setState(() {
                 insulina = calcularInsulina();

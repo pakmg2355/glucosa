@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:glucosayraciones/home.dart';
+import 'package:glucosayraciones/carga.dart';
 
 void main() {
   runApp(const MyApp());
@@ -20,7 +20,7 @@ class MyApp extends StatelessWidget {
         ),
         colorScheme: .fromSeed(seedColor: Colors.deepPurple),
       ),
-      home: const MyHomePage(title: 'Raciones/Insulina'),
+      home: const SplashScreen(),
     );
   }
 }

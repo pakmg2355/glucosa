@@ -1,4 +1,4 @@
-package com.example.glucosayraciones
+package app.oscarmg.glucosayraciones
 
 import io.flutter.embedding.android.FlutterActivity
 

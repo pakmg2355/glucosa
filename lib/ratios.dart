@@ -125,7 +125,13 @@ class _RatiosState extends State<Ratios> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Text(widget.title),
+        title: Row(
+          children: [
+            Icon(Icons.edit, size: 40),
+            SizedBox(width: 10),
+            Text(widget.title),
+          ],
+        ),
       ),
       body: Container(
         color: const Color.fromARGB(255, 42, 42, 42),
