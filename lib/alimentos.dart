@@ -49,13 +49,7 @@ class _BuscadorAlimentosState extends State<BuscadorAlimentos> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Row(
-          children: [
-            Icon(Icons.apple, size: 40),
-            SizedBox(width: 10),
-            Text('Buscador de alimentos'),
-          ],
-        ),
+        title: Row(children: [Text('Buscador de alimentos')]),
       ),
       body: Column(
         children: [
@@ -177,7 +171,6 @@ class _BuscadorAlimentosState extends State<BuscadorAlimentos> {
                                       maxLines: 2,
                                       overflow: TextOverflow.ellipsis,
                                       style: const TextStyle(
-                                        fontSize: 16,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
@@ -186,7 +179,6 @@ class _BuscadorAlimentosState extends State<BuscadorAlimentos> {
                                       p.marca,
                                       style: TextStyle(
                                         color: Colors.grey.shade600,
-                                        fontSize: 13,
                                       ),
                                     ),
                                     const SizedBox(height: 8),
@@ -235,11 +227,7 @@ class _BuscadorAlimentosState extends State<BuscadorAlimentos> {
       ),
       child: Text(
         text,
-        style: TextStyle(
-          color: color,
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
+        style: TextStyle(color: color, fontWeight: FontWeight.w600),
       ),
     );
   }
@@ -293,18 +281,12 @@ class _BuscadorAlimentosState extends State<BuscadorAlimentos> {
                       p.nombre,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 4),
                     Text(
                       p.marca,
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: Colors.grey.shade700,
-                      ),
+                      style: TextStyle(color: Colors.grey.shade700),
                     ),
                   ],
                 ),

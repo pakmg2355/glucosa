@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:glucosayraciones/mensaje.dart';
 import 'package:glucosayraciones/shared.dart';
 
 class Ratios extends StatefulWidget {
@@ -111,6 +112,12 @@ class _RatiosState extends State<Ratios> {
       'glucosaDeporte',
       glucosaDeporteController.text.toString().replaceAll(',', '.'),
     );
+
+    mostrarDialogoFlotante(
+      context,
+      texto: 'Ratios Guardados',
+      icono: Icons.check,
+    );
   }
 
   @override
@@ -125,13 +132,7 @@ class _RatiosState extends State<Ratios> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Row(
-          children: [
-            Icon(Icons.edit, size: 40),
-            SizedBox(width: 10),
-            Text(widget.title),
-          ],
-        ),
+        title: Row(children: [Text(widget.title)]),
       ),
       body: Container(
         color: const Color.fromARGB(255, 42, 42, 42),
@@ -154,42 +155,14 @@ class _RatiosState extends State<Ratios> {
                   Row(
                     children: [
                       Expanded(
-                        child: input(ratioDesayunoController, 'Ratio Desayuno'),
+                        child: input(
+                          context,
+                          ratioDesayunoController,
+                          0.1,
+                          10,
+                          'Ratio Desayuno',
+                        ),
                       ),
-                    ],
-                  ),
-                  Padding(padding: EdgeInsets.all(10)),
-
-                  Row(
-                    children: [
-                      Expanded(
-                        child: input(ratioAlmuerzoController, 'Ratio Almuerzo'),
-                      ),
-                    ],
-                  ),
-                  Padding(padding: EdgeInsets.all(10)),
-
-                  Row(
-                    children: [
-                      Expanded(
-                        child: input(ratioComidaController, 'Ratio Comida'),
-                      ),
-                    ],
-                  ),
-                  Padding(padding: EdgeInsets.all(10)),
-
-                  Row(
-                    children: [
-                      Expanded(
-                        child: input(ratioMeriendaController, 'Ratio Merienda'),
-                      ),
-                    ],
-                  ),
-                  Padding(padding: EdgeInsets.all(10)),
-
-                  Row(
-                    children: [
-                      Expanded(child: input(ratioCenaController, 'Ratio Cena')),
                     ],
                   ),
                   Padding(padding: EdgeInsets.all(10)),
@@ -198,7 +171,70 @@ class _RatiosState extends State<Ratios> {
                     children: [
                       Expanded(
                         child: input(
+                          context,
+                          ratioAlmuerzoController,
+                          0.1,
+                          10,
+                          'Ratio Almuerzo',
+                        ),
+                      ),
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(10)),
+
+                  Row(
+                    children: [
+                      Expanded(
+                        child: input(
+                          context,
+                          ratioComidaController,
+                          0.1,
+                          10,
+                          'Ratio Comida',
+                        ),
+                      ),
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(10)),
+
+                  Row(
+                    children: [
+                      Expanded(
+                        child: input(
+                          context,
+                          ratioMeriendaController,
+                          0.1,
+                          10,
+                          'Ratio Merienda',
+                        ),
+                      ),
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(10)),
+
+                  Row(
+                    children: [
+                      Expanded(
+                        child: input(
+                          context,
+                          ratioCenaController,
+                          0.1,
+                          10,
+                          'Ratio Cena',
+                        ),
+                      ),
+                    ],
+                  ),
+                  Padding(padding: EdgeInsets.all(10)),
+
+                  Row(
+                    children: [
+                      Expanded(
+                        child: input(
+                          context,
                           factorSensibilidadController,
+                          1,
+                          300,
                           'Factor Sensibilidad',
                         ),
                       ),
@@ -209,7 +245,10 @@ class _RatiosState extends State<Ratios> {
                     children: [
                       Expanded(
                         child: input(
+                          context,
                           glucosaObjetivoController,
+                          1,
+                          200,
                           'Glucosa Objetivo',
                         ),
                       ),
@@ -220,7 +259,10 @@ class _RatiosState extends State<Ratios> {
                     children: [
                       Expanded(
                         child: input(
+                          context,
                           glucosaDeporteController,
+                          1,
+                          200,
                           'Glucosa Objetivo Deporte (suma)',
                         ),
                       ),
@@ -231,7 +273,10 @@ class _RatiosState extends State<Ratios> {
                     children: [
                       Expanded(
                         child: input(
+                          context,
                           hidratosRacionController,
+                          1,
+                          100,
                           'Hidratos - Ración',
                         ),
                       ),

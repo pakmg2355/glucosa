@@ -14,11 +14,8 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'Calculadora Raciones/Insulina',
       theme: ThemeData(
-        textTheme: Theme.of(context).textTheme.apply(
-          fontSizeFactor: 1.15, // Aumenta un 20% todas las fuentes
-          bodyColor: Colors.black,
-        ),
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
+        textTheme: Theme.of(context).textTheme.apply(bodyColor: Colors.black),
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
       ),
       home: const SplashScreen(),
     );

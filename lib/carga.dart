@@ -89,7 +89,6 @@ class _SplashScreenState extends State<SplashScreen>
             const Text(
               "Calculadora de Insulina",
               style: TextStyle(
-                fontSize: 22,
                 fontWeight: FontWeight.bold,
                 color: Colors.white,
               ),
