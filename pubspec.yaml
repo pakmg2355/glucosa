@@ -74,6 +74,7 @@ flutter:
     - assets/totoro7.png
     - assets/totoro8.png
     - assets/totoro9.png
+    - assets/fondo.jpg
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

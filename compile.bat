@@ -13,4 +13,3 @@ timeout /t 5 /nobreak
 call flutter build web
 timeout /t 5 /nobreak
 
-call flutter install

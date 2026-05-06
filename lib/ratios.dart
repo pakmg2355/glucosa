@@ -134,155 +134,184 @@ class _RatiosState extends State<Ratios> {
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
         title: Row(children: [Text(widget.title)]),
       ),
-      body: Container(
-        color: const Color.fromARGB(255, 42, 42, 42),
-        padding: EdgeInsets.only(left: 10, right: 10),
-        alignment: AlignmentGeometry.topCenter,
+      body: Center(
         child: Container(
-          color: const Color.fromARGB(255, 224, 224, 224),
-          padding: EdgeInsets.all(10),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: 800),
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    'Ratios',
-                    style: Theme.of(context).textTheme.titleMedium,
+          constraints: BoxConstraints(maxWidth: 800),
+          decoration: BoxDecoration(
+            color: Colors.grey,
+            image: DecorationImage(
+              image: AssetImage("assets/fondo.jpg"),
+              fit: BoxFit.cover,
+            ),
+          ),
+          padding: EdgeInsets.all(20),
+          alignment: AlignmentGeometry.topCenter,
+          child: Center(
+            child: IntrinsicHeight(
+              child: Container(
+                padding: EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(24)),
+                  border: Border.all(color: Colors.black),
+                  color: const Color.fromARGB(255, 224, 224, 224),
+                  gradient: LinearGradient(
+                    colors: [Color(0xFFEDE7F6), Color(0xFFD1C4E9)],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
                   ),
-                  Padding(padding: EdgeInsets.all(10)),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: input(
-                          context,
-                          ratioDesayunoController,
-                          0.1,
-                          10,
-                          'Ratio Desayuno',
-                        ),
+                ),
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: 600),
+                  child: SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: MediaQuery.of(context).size.height * 0.50,
                       ),
-                    ],
-                  ),
-                  Padding(padding: EdgeInsets.all(10)),
+                      child: IntrinsicHeight(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'Ratios',
+                              style: Theme.of(context).textTheme.titleMedium,
+                            ),
+                            Padding(padding: EdgeInsets.all(10)),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    ratioDesayunoController,
+                                    0.1,
+                                    10,
+                                    'Ratio Desayuno',
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Padding(padding: EdgeInsets.all(10)),
 
-                  Row(
-                    children: [
-                      Expanded(
-                        child: input(
-                          context,
-                          ratioAlmuerzoController,
-                          0.1,
-                          10,
-                          'Ratio Almuerzo',
-                        ),
-                      ),
-                    ],
-                  ),
-                  Padding(padding: EdgeInsets.all(10)),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    ratioAlmuerzoController,
+                                    0.1,
+                                    10,
+                                    'Ratio Almuerzo',
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Padding(padding: EdgeInsets.all(10)),
 
-                  Row(
-                    children: [
-                      Expanded(
-                        child: input(
-                          context,
-                          ratioComidaController,
-                          0.1,
-                          10,
-                          'Ratio Comida',
-                        ),
-                      ),
-                    ],
-                  ),
-                  Padding(padding: EdgeInsets.all(10)),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    ratioComidaController,
+                                    0.1,
+                                    10,
+                                    'Ratio Comida',
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Padding(padding: EdgeInsets.all(10)),
 
-                  Row(
-                    children: [
-                      Expanded(
-                        child: input(
-                          context,
-                          ratioMeriendaController,
-                          0.1,
-                          10,
-                          'Ratio Merienda',
-                        ),
-                      ),
-                    ],
-                  ),
-                  Padding(padding: EdgeInsets.all(10)),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    ratioMeriendaController,
+                                    0.1,
+                                    10,
+                                    'Ratio Merienda',
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Padding(padding: EdgeInsets.all(10)),
 
-                  Row(
-                    children: [
-                      Expanded(
-                        child: input(
-                          context,
-                          ratioCenaController,
-                          0.1,
-                          10,
-                          'Ratio Cena',
-                        ),
-                      ),
-                    ],
-                  ),
-                  Padding(padding: EdgeInsets.all(10)),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    ratioCenaController,
+                                    0.1,
+                                    10,
+                                    'Ratio Cena',
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Padding(padding: EdgeInsets.all(10)),
 
-                  Row(
-                    children: [
-                      Expanded(
-                        child: input(
-                          context,
-                          factorSensibilidadController,
-                          1,
-                          300,
-                          'Factor Sensibilidad',
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    factorSensibilidadController,
+                                    1,
+                                    300,
+                                    'Factor Sensibilidad',
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Padding(padding: EdgeInsets.all(10)),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    glucosaObjetivoController,
+                                    1,
+                                    200,
+                                    'Glucosa Objetivo',
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Padding(padding: EdgeInsets.all(10)),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    glucosaDeporteController,
+                                    1,
+                                    200,
+                                    'Glucosa Objetivo Deporte (suma)',
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Padding(padding: EdgeInsets.all(10)),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    hidratosRacionController,
+                                    1,
+                                    100,
+                                    'Hidratos - Ración',
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
                       ),
-                    ],
+                    ),
                   ),
-                  Padding(padding: EdgeInsets.all(10)),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: input(
-                          context,
-                          glucosaObjetivoController,
-                          1,
-                          200,
-                          'Glucosa Objetivo',
-                        ),
-                      ),
-                    ],
-                  ),
-                  Padding(padding: EdgeInsets.all(10)),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: input(
-                          context,
-                          glucosaDeporteController,
-                          1,
-                          200,
-                          'Glucosa Objetivo Deporte (suma)',
-                        ),
-                      ),
-                    ],
-                  ),
-                  Padding(padding: EdgeInsets.all(10)),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: input(
-                          context,
-                          hidratosRacionController,
-                          1,
-                          100,
-                          'Hidratos - Ración',
-                        ),
-                      ),
-                    ],
-                  ),
-                ],
+                ),
               ),
             ),
           ),

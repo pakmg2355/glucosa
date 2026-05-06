@@ -109,21 +109,61 @@ class _HistoricoPageState extends State<HistoricoPage> {
                     ),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: Colors.red,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 10,
+                      ),
                     ),
                     onPressed: () async {
                       final confirmar = await showDialog<bool>(
                         context: context,
                         builder: (_) => AlertDialog(
-                          title: const Text('Eliminar registro'),
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(16),
+                          ),
+                          title: Column(
+                            children: [
+                              Row(
+                                children: const [
+                                  Icon(
+                                    Icons.warning_amber_rounded,
+                                    color: Colors.red,
+                                  ),
+                                  SizedBox(width: 8),
+                                  Text('Eliminar registro'),
+                                ],
+                              ),
+                              const Divider(),
+                            ],
+                          ),
                           content: const Text(
                             '¿Seguro que quieres eliminar este registro?',
+                            style: TextStyle(fontSize: 15),
+                          ),
+
+                          actionsPadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
                           ),
                           actions: [
                             TextButton(
+                              style: TextButton.styleFrom(
+                                foregroundColor: Colors.blue,
+                              ),
                               onPressed: () => Navigator.pop(context, false),
                               child: const Text('Cancelar'),
                             ),
-                            TextButton(
+                            ElevatedButton(
+                              style: ElevatedButton.styleFrom(
+                                backgroundColor: Colors.red,
+                                foregroundColor: Colors.white,
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(8),
+                                ),
+                              ),
                               onPressed: () => Navigator.pop(context, true),
                               child: const Text('Eliminar'),
                             ),
@@ -159,34 +199,6 @@ class _HistoricoPageState extends State<HistoricoPage> {
       appBar: AppBar(
         title: const Text('Histórico'),
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.delete, color: Colors.red),
-            onPressed: () async {
-              final confirmar = await showDialog<bool>(
-                context: context,
-                builder: (_) => AlertDialog(
-                  title: const Text('Borrar histórico'),
-                  content: const Text('¿Seguro que quieres eliminar todo?'),
-                  actions: [
-                    TextButton(
-                      onPressed: () => Navigator.pop(context, false),
-                      child: const Text('Cancelar'),
-                    ),
-                    TextButton(
-                      onPressed: () => Navigator.pop(context, true),
-                      child: const Text('Borrar'),
-                    ),
-                  ],
-                ),
-              );
-
-              if (confirmar == true) {
-                borrarHistorico();
-              }
-            },
-          ),
-        ],
       ),
       body: historico.isEmpty
           ? const Center(child: Text('No hay datos aún'))

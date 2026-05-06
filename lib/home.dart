@@ -346,22 +346,47 @@ class _MyHomePageState extends State<MyHomePage> {
   Widget ratioButton(String label1, String label2, int value) {
     final selected = ratioEfectivo == value;
 
-    return ElevatedButton(
-      onPressed: () {
+    return GestureDetector(
+      onTap: () {
         setState(() {
           ratioEfectivo = value;
           insulina = calcularInsulina();
         });
       },
-      style: ElevatedButton.styleFrom(
-        backgroundColor: selected ? Colors.green : Colors.grey.shade300,
-        foregroundColor: selected ? Colors.white : Colors.black87,
-      ),
-      child: Column(
-        children: [
-          Text(label1, style: TextStyle(fontSize: 10)),
-          Text(label2, style: TextStyle(fontSize: 10)),
-        ],
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 10),
+        decoration: BoxDecoration(
+          color: selected ? Colors.green : Colors.grey.shade300,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Text(
+              label1,
+              style: TextStyle(
+                fontSize: 12,
+                color: selected ? Colors.white : Colors.black87,
+              ),
+            ),
+            SizedBox(height: 2), // pequeño espacio
+
+            Container(
+              height: 1,
+              width: 30, // controla lo larga que es la línea
+              color: selected ? Colors.white70 : Colors.black26,
+            ),
+
+            SizedBox(height: 2), // pequeño espacio
+            Text(
+              label2,
+              style: TextStyle(
+                fontSize: 12,
+                color: selected ? Colors.white : Colors.black87,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -420,7 +445,7 @@ class _MyHomePageState extends State<MyHomePage> {
               PopupMenuItem(
                 value: MenuOption.borrar,
                 child: ListTile(
-                  leading: Icon(Icons.delete),
+                  leading: Icon(Icons.delete, color: Colors.red),
                   title: Text('Borrar campos'),
                 ),
               ),
@@ -428,42 +453,42 @@ class _MyHomePageState extends State<MyHomePage> {
               PopupMenuItem(
                 value: MenuOption.editarRatios,
                 child: ListTile(
-                  leading: Icon(Icons.edit),
+                  leading: Icon(Icons.edit, color: Colors.blue),
                   title: Text('Editar ratios'),
                 ),
               ),
               PopupMenuItem(
                 value: MenuOption.guardar,
                 child: ListTile(
-                  leading: Icon(Icons.save),
+                  leading: Icon(Icons.save, color: Colors.green),
                   title: Text('Guardar'),
                 ),
               ),
               PopupMenuItem(
                 value: MenuOption.cargar,
                 child: ListTile(
-                  leading: Icon(Icons.download),
+                  leading: Icon(Icons.download, color: Colors.orange),
                   title: Text('Cargar'),
                 ),
               ),
               PopupMenuItem(
                 value: MenuOption.historico,
                 child: ListTile(
-                  leading: Icon(Icons.history),
+                  leading: Icon(Icons.history, color: Colors.purple),
                   title: Text('Histórico'),
                 ),
               ),
               PopupMenuItem(
                 value: MenuOption.recalcular,
                 child: ListTile(
-                  leading: Icon(Icons.refresh),
+                  leading: Icon(Icons.refresh, color: Colors.blueAccent),
                   title: Text('Recalcular'),
                 ),
               ),
               PopupMenuItem(
                 value: MenuOption.alimentos,
                 child: ListTile(
-                  leading: Icon(Icons.apple),
+                  leading: Icon(Icons.apple, color: Colors.blueGrey),
                   title: Text('Buscar alimentos'),
                 ),
               ),
@@ -472,540 +497,555 @@ class _MyHomePageState extends State<MyHomePage> {
         ],
       ),
 
-      // 🔥 IMPORTANTE: eliminamos completamente los FAB
-      body: Container(
-        color: const Color.fromARGB(255, 42, 42, 42),
-        padding: EdgeInsets.only(left: 10, right: 10, top: 10),
-        alignment: AlignmentGeometry.topCenter,
+      body: Center(
         child: Container(
-          padding: EdgeInsets.all(10),
+          constraints: BoxConstraints(maxWidth: 800),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.all(Radius.circular(24)),
-            border: Border.all(color: Colors.black),
-            color: const Color.fromARGB(255, 224, 224, 224),
-            gradient: LinearGradient(
-              colors: [Color(0xFFEDE7F6), Color(0xFFD1C4E9)],
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
+            color: Colors.grey,
+            image: DecorationImage(
+              image: AssetImage("assets/fondo.jpg"),
+              fit: BoxFit.cover,
             ),
           ),
-          child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: 800),
-            child: SingleChildScrollView(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  minHeight: MediaQuery.of(context).size.height * 0.50,
+          padding: EdgeInsets.all(20),
+          alignment: AlignmentGeometry.topCenter,
+          child: Center(
+            child: IntrinsicHeight(
+              child: Container(
+                padding: EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(24)),
+                  border: Border.all(color: Colors.black),
+                  color: const Color.fromARGB(255, 224, 224, 224),
+                  gradient: LinearGradient(
+                    colors: [Color(0xFFEDE7F6), Color(0xFFD1C4E9)],
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                  ),
                 ),
-                child: IntrinsicHeight(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const SizedBox(height: 15),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: input(
-                              context,
-                              grX100_1,
-                              0.2,
-                              100,
-                              'GrX100',
-                              onChanged: () {
-                                setState(() {
-                                  raciones_1.text = calcularRaciones(
-                                    grX100_1.text,
-                                    grPesados_1.text,
-                                  );
-                                  calcularTotales();
-                                });
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: input(
-                              context,
-                              grPesados_1,
-                              1,
-                              500,
-                              'GR',
-                              onChanged: () {
-                                setState(() {
-                                  raciones_1.text = calcularRaciones(
-                                    grX100_1.text,
-                                    grPesados_1.text,
-                                  );
-                                  calcularTotales();
-                                });
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: input(
-                              context,
-                              raciones_1,
-                              0.1,
-                              10,
-                              'RA',
-                              onChanged: () {
-                                setState(() {
-                                  grX100_1.text = '0';
-                                  grPesados_1.text = '0';
-                                  calcularTotales();
-                                });
-                              },
-                            ),
-                          ),
-                        ],
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: 600),
+                  child: SingleChildScrollView(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        minHeight: MediaQuery.of(context).size.height * 0.50,
                       ),
-                      const SizedBox(height: 15),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: input(
-                              context,
-                              grX100_2,
-                              0.2,
-                              100,
-                              'GrX100',
-                              onChanged: () {
-                                setState(() {
-                                  raciones_2.text = calcularRaciones(
-                                    grX100_2.text,
-                                    grPesados_2.text,
-                                  );
-                                  calcularTotales();
-                                });
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: input(
-                              context,
-                              grPesados_2,
-                              1,
-                              500,
-                              'GR',
-                              onChanged: () {
-                                setState(() {
-                                  raciones_2.text = calcularRaciones(
-                                    grX100_2.text,
-                                    grPesados_2.text,
-                                  );
-                                  calcularTotales();
-                                });
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: input(
-                              context,
-                              raciones_2,
-                              0.1,
-                              10,
-                              'RA',
-                              onChanged: () {
-                                setState(() {
-                                  grX100_2.text = '0';
-                                  grPesados_2.text = '0';
-                                  calcularTotales();
-                                });
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 15),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: input(
-                              context,
-                              grX100_3,
-                              0.2,
-                              100,
-                              'GrX100',
-                              onChanged: () {
-                                setState(() {
-                                  raciones_3.text = calcularRaciones(
-                                    grX100_3.text,
-                                    grPesados_3.text,
-                                  );
-                                  calcularTotales();
-                                });
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: input(
-                              context,
-                              grPesados_3,
-                              1,
-                              500,
-                              'GR',
-                              onChanged: () {
-                                setState(() {
-                                  raciones_3.text = calcularRaciones(
-                                    grX100_3.text,
-                                    grPesados_3.text,
-                                  );
-                                  calcularTotales();
-                                });
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: input(
-                              context,
-                              raciones_3,
-                              0.1,
-                              10,
-                              'RA',
-                              onChanged: () {
-                                setState(() {
-                                  grX100_3.text = '0';
-                                  grPesados_3.text = '0';
-                                  calcularTotales();
-                                });
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 15),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: input(
-                              context,
-                              grX100_4,
-                              0.2,
-                              100,
-                              'GrX100',
-                              onChanged: () {
-                                setState(() {
-                                  raciones_4.text = calcularRaciones(
-                                    grX100_4.text,
-                                    grPesados_4.text,
-                                  );
-                                  calcularTotales();
-                                });
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: input(
-                              context,
-                              grPesados_4,
-                              1,
-                              500,
-                              'GR',
-                              onChanged: () {
-                                setState(() {
-                                  raciones_4.text = calcularRaciones(
-                                    grX100_4.text,
-                                    grPesados_4.text,
-                                  );
-                                  calcularTotales();
-                                });
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: input(
-                              context,
-                              raciones_4,
-                              0.1,
-                              10,
-                              'RA',
-                              onChanged: () {
-                                setState(() {
-                                  grX100_4.text = '0';
-                                  grPesados_4.text = '0';
-                                  calcularTotales();
-                                });
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 15),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: input(
-                              context,
-                              grX100_5,
-                              0.2,
-                              100,
-                              'GrX100',
-                              onChanged: () {
-                                setState(() {
-                                  raciones_5.text = calcularRaciones(
-                                    grX100_5.text,
-                                    grPesados_5.text,
-                                  );
-                                  calcularTotales();
-                                });
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: input(
-                              context,
-                              grPesados_5,
-                              1,
-                              500,
-                              'GR',
-                              onChanged: () {
-                                setState(() {
-                                  raciones_5.text = calcularRaciones(
-                                    grX100_5.text,
-                                    grPesados_5.text,
-                                  );
-                                  calcularTotales();
-                                });
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: input(
-                              context,
-                              raciones_5,
-                              0.1,
-                              10,
-                              'RA',
-                              onChanged: () {
-                                setState(() {
-                                  grX100_5.text = '0';
-                                  grPesados_5.text = '0';
-                                  calcularTotales();
-                                });
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 15),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: input(
-                              context,
-                              grPesadosTotal,
-
-                              1,
-                              500,
-                              'Total Pesado',
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: input(
-                              context,
-                              racionesTotal,
-                              0.1,
-                              50,
-                              'Total Raciones',
-                              onChanged: () {
-                                setState(() {
-                                  insulina = calcularInsulina();
-                                });
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 10),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: inputText(
-                              context,
-                              comentarios,
-                              'Comentarios',
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 10),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: input(
-                              context,
-                              glucosaController,
-                              1,
-                              500,
-                              'Glucosa',
-                              onChanged: () {
-                                setState(() {
-                                  insulina = calcularInsulina();
-                                });
-                              },
-                            ),
-                          ),
-                          const SizedBox(width: 10),
-                          Expanded(
-                            child: input(
-                              context,
-                              glucosaObjetivoController,
-                              1,
-                              200,
-                              'Glucosa Objetivo',
-                              onChanged: () {
-                                setState(() {
-                                  insulina = calcularInsulina();
-                                });
-                              },
-                            ),
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 5),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          ratioButton(
-                            'De',
-                            getValue(
-                              ratioDesayunoController,
-                            ).toStringAsFixed(1),
-                            1,
-                          ),
-                          ratioButton(
-                            'Al',
-                            getValue(
-                              ratioAlmuerzoController,
-                            ).toStringAsFixed(1),
-                            2,
-                          ),
-                          ratioButton(
-                            'Co',
-                            getValue(ratioComidaController).toStringAsFixed(1),
-                            3,
-                          ),
-                          ratioButton(
-                            'Me',
-                            getValue(
-                              ratioMeriendaController,
-                            ).toStringAsFixed(1),
-                            4,
-                          ),
-                          ratioButton(
-                            'Ce',
-                            getValue(ratioCenaController).toStringAsFixed(1),
-                            5,
-                          ),
-                        ],
-                      ),
-                      SizedBox(height: 15),
-
-                      //Expandir todo hasta el final
-                      Expanded(child: Container()),
-
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(
-                          vertical: 2,
-                          horizontal: 16,
-                        ),
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              Theme.of(
-                                context,
-                              ).colorScheme.primary.withValues(alpha: 0.15),
-                              Theme.of(
-                                context,
-                              ).colorScheme.primary.withValues(alpha: 0.05),
-                            ],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
-                          ),
-                          borderRadius: BorderRadius.circular(20),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Theme.of(
-                                context,
-                              ).colorScheme.primary.withValues(alpha: 0.2),
-                              blurRadius: 12,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                          border: Border.all(
-                            color: Theme.of(
-                              context,
-                            ).colorScheme.primary.withValues(alpha: 0.15),
-                            width: 1,
-                          ),
-                        ),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      child: IntrinsicHeight(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            SizedBox(
-                              width: 60,
-                              height: 60,
-                              child: Image.asset(
-                                'assets/totoro$totoroRandom.png',
-                              ),
-                            ),
-                            Text(
-                              insulina.toString(),
-                              style: Theme.of(context).textTheme.displayLarge
-                                  ?.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: Theme.of(
-                                      context,
-                                    ).colorScheme.primary,
-                                    letterSpacing: 1.2,
-                                  ),
-                            ),
-
-                            InkWell(
-                              onTap: () {
-                                setState(() {
-                                  deporte = !deporte;
-                                  if (deporte) {
-                                    double obj = getValue(
-                                      glucosaObjetivoController,
-                                    );
-                                    double objde = getValue(
-                                      glucosaDeporteController,
-                                    );
-                                    glucosaObjetivoController.text =
-                                        (obj + objde).toString();
-
-                                    insulina = calcularInsulina();
-                                  } else {
-                                    leerDato('glucosaObjetivo').then((d) {
+                            const SizedBox(height: 10),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    grX100_1,
+                                    0.2,
+                                    100,
+                                    'HC 100gr',
+                                    onChanged: () {
                                       setState(() {
-                                        glucosaObjetivoController.text = d!;
+                                        raciones_1.text = calcularRaciones(
+                                          grX100_1.text,
+                                          grPesados_1.text,
+                                        );
+                                        calcularTotales();
+                                      });
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    grPesados_1,
+                                    1,
+                                    500,
+                                    'Gramos',
+                                    onChanged: () {
+                                      setState(() {
+                                        raciones_1.text = calcularRaciones(
+                                          grX100_1.text,
+                                          grPesados_1.text,
+                                        );
+                                        calcularTotales();
+                                      });
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    raciones_1,
+                                    0.1,
+                                    10,
+                                    'Raciones',
+                                    onChanged: () {
+                                      setState(() {
+                                        grX100_1.text = '0';
+                                        grPesados_1.text = '0';
+                                        calcularTotales();
+                                      });
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 15),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    grX100_2,
+                                    0.2,
+                                    100,
+                                    'HC 100gr',
+                                    onChanged: () {
+                                      setState(() {
+                                        raciones_2.text = calcularRaciones(
+                                          grX100_2.text,
+                                          grPesados_2.text,
+                                        );
+                                        calcularTotales();
+                                      });
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    grPesados_2,
+                                    1,
+                                    500,
+                                    'Gramos',
+                                    onChanged: () {
+                                      setState(() {
+                                        raciones_2.text = calcularRaciones(
+                                          grX100_2.text,
+                                          grPesados_2.text,
+                                        );
+                                        calcularTotales();
+                                      });
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    raciones_2,
+                                    0.1,
+                                    10,
+                                    'Raciones',
+                                    onChanged: () {
+                                      setState(() {
+                                        grX100_2.text = '0';
+                                        grPesados_2.text = '0';
+                                        calcularTotales();
+                                      });
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 15),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    grX100_3,
+                                    0.2,
+                                    100,
+                                    'HC 100gr',
+                                    onChanged: () {
+                                      setState(() {
+                                        raciones_3.text = calcularRaciones(
+                                          grX100_3.text,
+                                          grPesados_3.text,
+                                        );
+                                        calcularTotales();
+                                      });
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    grPesados_3,
+                                    1,
+                                    500,
+                                    'Gramos',
+                                    onChanged: () {
+                                      setState(() {
+                                        raciones_3.text = calcularRaciones(
+                                          grX100_3.text,
+                                          grPesados_3.text,
+                                        );
+                                        calcularTotales();
+                                      });
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    raciones_3,
+                                    0.1,
+                                    10,
+                                    'Raciones',
+                                    onChanged: () {
+                                      setState(() {
+                                        grX100_3.text = '0';
+                                        grPesados_3.text = '0';
+                                        calcularTotales();
+                                      });
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 15),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    grX100_4,
+                                    0.2,
+                                    100,
+                                    'HC 100gr',
+                                    onChanged: () {
+                                      setState(() {
+                                        raciones_4.text = calcularRaciones(
+                                          grX100_4.text,
+                                          grPesados_4.text,
+                                        );
+                                        calcularTotales();
+                                      });
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    grPesados_4,
+                                    1,
+                                    500,
+                                    'Gramos',
+                                    onChanged: () {
+                                      setState(() {
+                                        raciones_4.text = calcularRaciones(
+                                          grX100_4.text,
+                                          grPesados_4.text,
+                                        );
+                                        calcularTotales();
+                                      });
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    raciones_4,
+                                    0.1,
+                                    10,
+                                    'Raciones',
+                                    onChanged: () {
+                                      setState(() {
+                                        grX100_4.text = '0';
+                                        grPesados_4.text = '0';
+                                        calcularTotales();
+                                      });
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 15),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    grX100_5,
+                                    0.2,
+                                    100,
+                                    'HC 100gr',
+                                    onChanged: () {
+                                      setState(() {
+                                        raciones_5.text = calcularRaciones(
+                                          grX100_5.text,
+                                          grPesados_5.text,
+                                        );
+                                        calcularTotales();
+                                      });
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    grPesados_5,
+                                    1,
+                                    500,
+                                    'Gramos',
+                                    onChanged: () {
+                                      setState(() {
+                                        raciones_5.text = calcularRaciones(
+                                          grX100_5.text,
+                                          grPesados_5.text,
+                                        );
+                                        calcularTotales();
+                                      });
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    raciones_5,
+                                    0.1,
+                                    10,
+                                    'Raciones',
+                                    onChanged: () {
+                                      setState(() {
+                                        grX100_5.text = '0';
+                                        grPesados_5.text = '0';
+                                        calcularTotales();
+                                      });
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(height: 15),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    grPesadosTotal,
+
+                                    1,
+                                    500,
+                                    'Total Pesado',
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    racionesTotal,
+                                    0.1,
+                                    50,
+                                    'Total Raciones',
+                                    onChanged: () {
+                                      setState(() {
                                         insulina = calcularInsulina();
                                       });
-                                    });
-                                  }
-                                });
-                              },
-                              child: Icon(
-                                Icons.run_circle,
-                                color: deporte ? Colors.green : Colors.grey,
-                                size: 50,
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 10),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    glucosaController,
+                                    1,
+                                    500,
+                                    'Glucosa',
+                                    onChanged: () {
+                                      setState(() {
+                                        insulina = calcularInsulina();
+                                      });
+                                    },
+                                  ),
+                                ),
+                                const SizedBox(width: 10),
+                                Expanded(
+                                  child: input(
+                                    context,
+                                    glucosaObjetivoController,
+                                    1,
+                                    200,
+                                    'Glucosa Objetivo',
+                                    onChanged: () {
+                                      setState(() {
+                                        insulina = calcularInsulina();
+                                      });
+                                    },
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 5),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                ratioButton(
+                                  'De',
+                                  getValue(
+                                    ratioDesayunoController,
+                                  ).toStringAsFixed(1),
+                                  1,
+                                ),
+                                ratioButton(
+                                  'Al',
+                                  getValue(
+                                    ratioAlmuerzoController,
+                                  ).toStringAsFixed(1),
+                                  2,
+                                ),
+                                ratioButton(
+                                  'Co',
+                                  getValue(
+                                    ratioComidaController,
+                                  ).toStringAsFixed(1),
+                                  3,
+                                ),
+                                ratioButton(
+                                  'Me',
+                                  getValue(
+                                    ratioMeriendaController,
+                                  ).toStringAsFixed(1),
+                                  4,
+                                ),
+                                ratioButton(
+                                  'Ce',
+                                  getValue(
+                                    ratioCenaController,
+                                  ).toStringAsFixed(1),
+                                  5,
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 10),
+                            Row(
+                              children: [
+                                Expanded(
+                                  child: inputText(
+                                    context,
+                                    comentarios,
+                                    'Comentarios',
+                                  ),
+                                ),
+                              ],
+                            ),
+                            SizedBox(height: 10),
+                            Container(
+                              width: double.infinity,
+                              padding: const EdgeInsets.symmetric(
+                                vertical: 2,
+                                horizontal: 16,
+                              ),
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  colors: [
+                                    Theme.of(context).colorScheme.primary
+                                        .withValues(alpha: 0.15),
+                                    Theme.of(context).colorScheme.primary
+                                        .withValues(alpha: 0.05),
+                                  ],
+                                  begin: Alignment.topLeft,
+                                  end: Alignment.bottomRight,
+                                ),
+                                borderRadius: BorderRadius.circular(20),
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Theme.of(context).colorScheme.primary
+                                        .withValues(alpha: 0.2),
+                                    blurRadius: 12,
+                                    offset: const Offset(0, 4),
+                                  ),
+                                ],
+                                border: Border.all(
+                                  color: Theme.of(
+                                    context,
+                                  ).colorScheme.primary.withValues(alpha: 0.15),
+                                  width: 1,
+                                ),
+                              ),
+                              child: Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  SizedBox(
+                                    width: 60,
+                                    height: 60,
+                                    child: Image.asset(
+                                      'assets/totoro$totoroRandom.png',
+                                    ),
+                                  ),
+                                  Text(
+                                    insulina.toString(),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displayLarge
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          color: Theme.of(
+                                            context,
+                                          ).colorScheme.primary,
+                                          letterSpacing: 1.2,
+                                        ),
+                                  ),
+
+                                  InkWell(
+                                    onTap: () {
+                                      setState(() {
+                                        deporte = !deporte;
+                                        if (deporte) {
+                                          double obj = getValue(
+                                            glucosaObjetivoController,
+                                          );
+                                          double objde = getValue(
+                                            glucosaDeporteController,
+                                          );
+                                          glucosaObjetivoController.text =
+                                              (obj + objde).toString();
+
+                                          insulina = calcularInsulina();
+                                        } else {
+                                          leerDato('glucosaObjetivo').then((d) {
+                                            setState(() {
+                                              glucosaObjetivoController.text =
+                                                  d!;
+                                              insulina = calcularInsulina();
+                                            });
+                                          });
+                                        }
+                                      });
+                                    },
+                                    child: Icon(
+                                      Icons.run_circle,
+                                      color: deporte
+                                          ? Colors.green
+                                          : Colors.grey,
+                                      size: 50,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
                         ),
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),

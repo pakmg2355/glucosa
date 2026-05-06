@@ -49,168 +49,221 @@ class _BuscadorAlimentosState extends State<BuscadorAlimentos> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        title: Row(children: [Text('Buscador de alimentos')]),
+        title: const Text('world.openfoodfacts.org'),
       ),
-      body: Column(
-        children: [
-          // 🔍 Buscador bonito
-          Padding(
+      body: Center(
+        child: Container(
+          constraints: const BoxConstraints(maxWidth: 800),
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage("assets/fondo.jpg"),
+              fit: BoxFit.cover,
+            ),
+          ),
+          child: Container(
             padding: const EdgeInsets.all(16),
-            child: Row(
+            decoration: BoxDecoration(
+              color: const Color(0xFFEDE7F6),
+              gradient: const LinearGradient(
+                colors: [Color(0xFFEDE7F6), Color(0xFFD1C4E9)],
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+              ),
+            ),
+            child: Column(
               children: [
-                Expanded(
-                  child: TextField(
-                    controller: controller,
-                    decoration: InputDecoration(
-                      hintText: "Ej: arroz, pan, yogur...",
-                      filled: true,
-                      fillColor: Colors.grey.shade100,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(16),
-                        borderSide: BorderSide.none,
+                // 🔍 Buscador
+                Row(
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: controller,
+                        decoration: InputDecoration(
+                          hintText: "Ej: arroz, pan, yogur...",
+                          filled: true,
+                          fillColor: Colors.white,
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(16),
+                            borderSide: BorderSide.none,
+                          ),
+                        ),
+                        onEditingComplete: () {
+                          setState(() {
+                            _futureProductos = buscarProductos(controller.text);
+                          });
+                        },
                       ),
                     ),
-                  ),
+                    const SizedBox(width: 10),
+                    ElevatedButton(
+                      onPressed: () {
+                        setState(() {
+                          _futureProductos = buscarProductos(controller.text);
+                        });
+                      },
+                      style: ElevatedButton.styleFrom(
+                        iconColor: Colors.white,
+                        backgroundColor: Colors.blue,
+                        padding: const EdgeInsets.all(14),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                        ),
+                      ),
+                      child: const Icon(Icons.search),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 10),
-                ElevatedButton(
-                  onPressed: () {
-                    setState(() {
-                      _futureProductos = buscarProductos(controller.text);
-                    });
-                  },
-                  style: ElevatedButton.styleFrom(
-                    padding: const EdgeInsets.all(14),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
+
+                const Divider(),
+
+                // 📋 Lista (SIN SingleChildScrollView)
+                Expanded(
+                  child: FutureBuilder<List<Producto>>(
+                    future: _futureProductos,
+                    builder: (context, snapshot) {
+                      if (snapshot.connectionState == ConnectionState.waiting) {
+                        return const Center(child: CircularProgressIndicator());
+                      }
+
+                      if (snapshot.hasError) {
+                        return buildMessage(
+                          icon: Icons.error_outline,
+                          text: "Servidores ocupados, inténtalo mas tarde...",
+                          color: Colors.red,
+                        );
+                      }
+
+                      if (!snapshot.hasData || snapshot.data!.isEmpty) {
+                        return buildMessage(
+                          icon: Icons.search_off,
+                          text: "Sin resultados",
+                          color: Colors.grey,
+                        );
+                      }
+
+                      final productos = snapshot.data!;
+
+                      return ListView.builder(
+                        itemCount: productos.length,
+                        itemBuilder: (context, index) {
+                          final p = productos[index];
+
+                          return GestureDetector(
+                            onTap: () => _mostrarDetalle(context, p),
+                            child: Container(
+                              margin: const EdgeInsets.only(bottom: 12),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(18),
+                                color: Colors.white,
+                                boxShadow: [
+                                  BoxShadow(
+                                    color: Colors.black.withOpacity(0.05),
+                                    blurRadius: 10,
+                                    offset: const Offset(0, 4),
+                                  ),
+                                ],
+                              ),
+                              child: Row(
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: const BorderRadius.horizontal(
+                                      left: Radius.circular(18),
+                                    ),
+                                    child: p.imageUrl.isNotEmpty
+                                        ? Image.network(
+                                            p.imageUrl,
+                                            width: 90,
+                                            height: 90,
+                                            fit: BoxFit.cover,
+                                          )
+                                        : Container(
+                                            width: 90,
+                                            height: 90,
+                                            color: Colors.grey.shade200,
+                                            child: const Icon(Icons.fastfood),
+                                          ),
+                                  ),
+
+                                  Expanded(
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(12),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            p.nombre,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 4),
+                                          Text(
+                                            p.marca,
+                                            style: TextStyle(
+                                              color: Colors.grey.shade600,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          Wrap(
+                                            spacing: 6,
+                                            children: [
+                                              _chip(
+                                                "HC ${p.hidratosCarbono.toStringAsFixed(1)}g",
+                                                Colors.black,
+                                              ),
+                                              _chip(
+                                                "Az ${p.azucares.toStringAsFixed(1)}g",
+                                                Colors.redAccent,
+                                              ),
+                                            ],
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          );
+                        },
+                      );
+                    },
                   ),
-                  child: const Icon(Icons.search, size: 22),
                 ),
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
 
-          const Divider(),
-
-          // 📋 Lista
-          Expanded(
-            child: FutureBuilder<List<Producto>>(
-              future: _futureProductos,
-              builder: (context, snapshot) {
-                if (snapshot.connectionState == ConnectionState.waiting) {
-                  return Center(child: CircularProgressIndicator());
-                }
-
-                if (snapshot.hasError) {
-                  return const Center(child: Text("Error al buscar"));
-                }
-
-                if (!snapshot.hasData || snapshot.data!.isEmpty) {
-                  return const Center(child: Text("Sin resultados"));
-                }
-
-                final productos = snapshot.data!;
-
-                return ListView.builder(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  itemCount: productos.length,
-                  itemBuilder: (context, index) {
-                    final p = productos[index];
-
-                    return GestureDetector(
-                      onTap: () => _mostrarDetalle(context, p),
-                      child: Container(
-                        margin: const EdgeInsets.only(bottom: 12),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(18),
-                          color: Colors.white,
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.black.withValues(alpha: 0.05),
-                              blurRadius: 10,
-                              offset: const Offset(0, 4),
-                            ),
-                          ],
-                        ),
-                        child: Row(
-                          children: [
-                            // 🖼 Imagen
-                            ClipRRect(
-                              borderRadius: const BorderRadius.horizontal(
-                                left: Radius.circular(18),
-                              ),
-                              child: p.imageUrl.isNotEmpty
-                                  ? Image.network(
-                                      p.imageUrl,
-                                      width: 90,
-                                      height: 90,
-                                      fit: BoxFit.cover,
-                                    )
-                                  : Container(
-                                      width: 90,
-                                      height: 90,
-                                      color: Colors.grey.shade200,
-                                      child: const Icon(Icons.fastfood),
-                                    ),
-                            ),
-
-                            // 📄 Info
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.all(12),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      p.nombre,
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 4),
-                                    Text(
-                                      p.marca,
-                                      style: TextStyle(
-                                        color: Colors.grey.shade600,
-                                      ),
-                                    ),
-                                    const SizedBox(height: 8),
-
-                                    // 🍞 Chips nutricionales
-                                    Wrap(
-                                      spacing: 6,
-                                      children: [
-                                        _chip(
-                                          "HC ${p.hidratosCarbono.toStringAsFixed(1)}g",
-                                          Colors.black,
-                                        ),
-                                        _chip(
-                                          "Az ${p.azucares.toStringAsFixed(1)}g",
-                                          Colors.redAccent,
-                                        ),
-                                      ],
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-
-                            const SizedBox(width: 8),
-                          ],
-                        ),
-                      ),
-                    );
-                  },
-                );
-              },
+  Widget buildMessage({
+    required IconData icon,
+    required String text,
+    required Color color,
+  }) {
+    return Center(
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(icon, size: 48, color: color.withValues(alpha: 0.8)),
+          const SizedBox(height: 12),
+          Text(
+            text,
+            style: TextStyle(
+              fontSize: 16,
+              color: color,
+              fontWeight: FontWeight.w500,
             ),
+            textAlign: TextAlign.center,
           ),
         ],
       ),
